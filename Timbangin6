@@ -398,7 +398,7 @@
         </div>
       </div>
 
-      <!-- STEP 2: AI-DETERMINED PROS & CONS (DETERMINED BY AI FROM SPREADSHEET/CALENDAR) -->
+      <!-- STEP 2: AI-DETERMINED PROS & CONS -->
       <div id="step-2" class="workflow-step hidden flex-col gap-4">
         <div class="gemoy-card p-4 bg-[#FFF7F0] border-[#FFDAC1] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -958,6 +958,7 @@
         evidenceScore += Math.min(30, activePros.length * 10);
         evidenceScore += Math.min(30, activeCons.length * 10);
         evidenceScore += Math.min(15, activePriorities.length * 5);
+        const totalActive = activePros.length + activeCons.length;
         return { isValid: totalActive > 0, evidenceScore: clamp(evidenceScore, 0, 100), missingInfo, readinessFlags };
       }
 
@@ -1021,7 +1022,6 @@
       function compareOptions(options, priorities) {
         const activePriorities = (priorities || []).filter((p) => p.selected);
         const results = (options || []).map((opt) => {
-          let weightedSum = 50;
           return { id: opt.id, name: opt.name, normalizedScore: 75, perPriority: [] };
         });
         return { results, warnings: [] };
@@ -1031,10 +1031,7 @@
     })();
 
     const AIService = (() => {
-      let config = { endpoint: window.TIMBANGIN_CONFIG.aiEndpoint || "", mode: "auto" };
-
       function localAnalyzeDilemma(input, calendarEvents = []) {
-        const text = `${input.title || ""} ${input.description || ""}`.toLowerCase();
         const hasCalendarConflict = calendarEvents.length > 0;
 
         let pros = [
@@ -1147,8 +1144,6 @@
       calView: "month", calDate: new Date(2026, 11, 2), calSelectedDate: "2026-12-02"
     };
 
-    let activeOutcomeDecisionId = null, activeOutcomeRating = 4;
-
     function showToast(msg) {
       const wrap = document.getElementById("toastContainer");
       const el = document.createElement("div");
@@ -1204,6 +1199,10 @@
       recalculateAndRenderEngine();
     }
 
+    function esc(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
     function renderPriorities() {
       const grid = document.getElementById("prioritiesGrid");
       grid.innerHTML = "";
@@ -1222,6 +1221,27 @@
       wrap.querySelectorAll("button").forEach((btn, idx) => {
         btn.addEventListener("click", () => { appState.emotion = EMOTIONS[idx].name; renderEmotions(); });
       });
+    }
+
+    // Fungsi pengingat otomatis 1-3 hari mendatang
+    async function cekPengingatTerdekat() {
+      try {
+        const events = await CalendarService.fetchEvents();
+        const hariIni = new Date();
+        
+        events.forEach(ev => {
+          const tanggalAgenda = new Date(ev.date);
+          const selisihHari = Math.ceil((tanggalAgenda - hariIni) / (1000 * 60 * 60 * 24));
+          
+          if (selisihHari >= 0 && selisihHari <= 3) {
+            const pesanWaktu = selisihHari === 0 ? "Hari ini!" : `dalam ${selisihHari} hari lagi (${ev.date})`;
+            setTiko("curious", `⏰ Pengingat: Agenda "${ev.title}" akan berlangsung ${pesanWaktu}. Pastikan pertimbangan dilemamu memperhitungkan jadwal ini!`);
+            showToast(`⚠️ Ada agenda mendesak: ${ev.title} (${pesanWaktu})`);
+          }
+        });
+      } catch (err) {
+        console.log("Belum ada koneksi aktif ke kalender spreadsheet atau data kosong.");
+      }
     }
 
     document.getElementById("analyzeDilemmaBtn").addEventListener("click", async () => {
@@ -1273,37 +1293,8 @@
       renderPriorities();
       renderEmotions();
       goToStep(1);
+      cekPengingatTerdekat(); // Menjalankan pengecekan pengingat otomatis
     });
   </script>
-// Tambahkan fungsi ini di dalam script utama index.html kamu
-async function cekPengingatTerdekat() {
-  try {
-    const events = await CalendarService.fetchEvents();
-    const hariIni = new Date();
-    
-    events.forEach(ev => {
-      const tanggalAgenda = new Date(ev.date);
-      const selisihHari = Math.ceil((tanggalAgenda - hariIni) / (1000 * 60 * 60 * 24));
-      
-      // Jika agenda berada dalam rentang 1 sampai 3 hari ke depan
-      if (selisihHari >= 0 && selisihHari <= 3) {
-        const pesanWaktu = selisihHari === 0 ? "Hari ini!" : `dalam ${selisihHari} hari lagi (${ev.date})`;
-        setTiko("curious", `⏰ Pengingat: Agenda "${ev.title}" akan berlangsung ${pesanWaktu}. Pastikan pertimbangan dilemamu memperhitungkan jadwal ini!`);
-        showToast(`⚠️ Ada agenda mendesak: ${ev.title} (${pesanWaktu})`);
-      }
-    });
-  } catch (err) {
-    console.log("Belum ada koneksi aktif ke kalender spreadsheet atau data kosong.");
-  }
-}
-
-// Panggil fungsi ini di dalam window.addEventListener("DOMContentLoaded", ...)
-window.addEventListener("DOMContentLoaded", () => {
-  renderPriorities();
-  renderEmotions();
-  goToStep(1);
-  cekPengingatTerdekat(); // Menjalankan pengecekan pengingat otomatis
-});
-</script>
 </body>
 </html>

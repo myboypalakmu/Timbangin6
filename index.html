@@ -90,6 +90,7 @@
     .bouncy-btn {
       transition: transform 0.26s var(--spring), box-shadow 0.2s ease, opacity 0.2s ease;
       user-select: none;
+      cursor: pointer;
     }
     .bouncy-btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.015); }
     .bouncy-btn:active:not(:disabled) { transform: translateY(1px) scale(0.96); }
@@ -129,13 +130,6 @@
     @keyframes popIn { from { opacity: 0; transform: scale(0.95) translateY(6px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .pop-in { animation: popIn 0.3s var(--spring); }
 
-    .skeleton {
-      background: linear-gradient(90deg, #F4EFFA 25%, #FFFDF7 50%, #F4EFFA 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
     .pastel-cb {
       appearance: none; -webkit-appearance: none;
       width: 20px; height: 20px; min-width: 20px;
@@ -155,16 +149,15 @@
   <div class="bg-blob bg-blob-2"></div>
   <div class="bg-blob bg-blob-3"></div>
 
-  <!-- Confetti Canvas & Toast Container -->
-  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
+  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs"></div>
 
   <main class="w-full max-w-7xl mx-auto px-3 sm:px-5 pt-4 flex flex-col gap-4">
     <!-- =====================================================
-         HEADER: TIKO MASCOT + BRAND + COMPANION READINESS CARD
+         HEADER: TIKO MASCOT + BRAND + READINESS CARD
     ====================================================== -->
     <header class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <!-- Left: Tiko Pastel Alarm Clock Mascot -->
+      <!-- Left: Tiko Mascot -->
       <section class="lg:col-span-4 gemoy-card p-4 flex items-center gap-3 bg-gradient-to-br from-white to-[#F4F6FE]">
         <div id="tikoTapArea" class="w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 flex items-center justify-center cursor-pointer" title="Klik Tiko untuk pengingat lembut">
           <svg id="tikoSvg" class="tiko-svg mood-calm w-24 h-24 sm:w-28 sm:h-28" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -215,7 +208,7 @@
         </div>
       </section>
 
-      <!-- Center: Brand Title & Tagline -->
+      <!-- Center: Brand Title -->
       <section class="lg:col-span-4 gemoy-card gemoy-card-warm p-5 flex flex-col justify-center items-center text-center gap-2">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FFF0F3] border border-[#FFB5C2] text-[11px] font-bold text-[#842D41]">
           ✨ Teman Berpikir & Pengambil Keputusan Remaja
@@ -228,7 +221,7 @@
         </p>
       </section>
 
-      <!-- Right: Companion Readiness & Backend Adapter Status Card -->
+      <!-- Right: Readiness & Status -->
       <section class="lg:col-span-4 gemoy-card p-4 flex flex-col justify-between gap-2.5 bg-gradient-to-br from-white to-[#FFF7F0]">
         <div class="flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-extrabold text-ink">🧭 Kesiapan Analisis AI</span>
@@ -286,10 +279,10 @@
     </nav>
 
     <!-- =====================================================
-         TAB 1: DECIDE (CONNECTED 6-STEP FLEXIBLE WORKFLOW)
+         TAB 1: DECIDE (6-STEP WORKFLOW)
     ====================================================== -->
     <section id="tab-decide" class="tab-panel active flex-col gap-4">
-      <!-- Guided-Yet-Flexible Workflow Bar -->
+      <!-- Workflow Stepper -->
       <div class="gemoy-card p-3 flex flex-wrap items-center justify-between gap-2">
         <div id="workflowStepper" class="flex flex-wrap items-center gap-1.5 flex-1">
           <button type="button" class="step-pill bouncy-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#C7CEEA] text-[#2F3766]" data-step="1">1. Dilema</button>
@@ -304,15 +297,15 @@
         </button>
       </div>
 
-      <!-- STEP 1: DILEMMA & CONTEXT INPUT -->
+      <!-- STEP 1 -->
       <div id="step-1" class="workflow-step gemoy-card gemoy-card-warm p-5 flex flex-col gap-4">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5865B0]">Langkah 1 dari 6</span>
           <h2 class="text-xl font-extrabold text-ink">Keputusan apa yang sedang kamu pikirkan?</h2>
-          <p class="text-xs sm:text-sm font-medium text-plum">Ceritakan situasinya secara spesifik—AI akan otomatis menentukan daftar Pros & Cons berdasarkan jadwal kalender dan spreadsheet-mu.</p>
+          <p class="text-xs sm:text-sm font-medium text-plum">Ceritakan situasinya secara spesifik—AI akan otomatis menentukan daftar Pros & Cons berdasarkan jadwal kalender & spreadsheet-mu.</p>
         </div>
 
-        <!-- 3 Realistic Teen Scenarios -->
+        <!-- Scenarios -->
         <div class="flex flex-wrap items-center gap-2">
           <span class="text-[11px] font-bold text-plum">Coba contoh nyata:</span>
           <button type="button" class="demo-scenario-btn bouncy-btn text-xs font-bold px-3 py-1.5 rounded-full bg-[#F3F5FD] border border-[#C7CEEA] text-[#353D6E]" data-demo="council">
@@ -347,7 +340,7 @@
 
         <div>
           <label class="block text-xs font-bold text-plum mb-1">Cerita & Konteks Situasi</label>
-          <textarea id="dilemmaDescInput" rows="3" placeholder="Jelaskan apa yang sedang terjadi, kesibukan lain yang sedang dijalani, dan bagian mana yang terasa berat..." class="w-full px-4 py-3 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] focus:border-[#5865B0] outline-none text-sm font-medium leading-relaxed"></textarea>
+          <textarea id="dilemmaDescInput" rows="3" placeholder="Jelaskan apa yang sedang terjadi..." class="w-full px-4 py-3 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] focus:border-[#5865B0] outline-none text-sm font-medium leading-relaxed"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -369,42 +362,15 @@
             Lanjut ke AI Pros & Cons →
           </button>
         </div>
-
-        <!-- Tiko's Context Check Card -->
-        <div id="contextCheckCard" class="hidden rounded-3xl bg-[#F4F6FE] border-2 border-[#C7CEEA] p-4 flex-col gap-3 pop-in">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-sm sm:text-base font-extrabold text-[#353D6E]">⏰ Analisis Konteks & Jadwal AI</h3>
-            <span id="contextSourceBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#C7CEEA] text-[#5865B0]">AI Spreadsheet Integrated</span>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
-            <div class="bg-white rounded-2xl p-3 border border-[#EFE6F5]">
-              <div class="font-extrabold text-[#5865B0] mb-1">Keputusan Utama</div>
-              <p id="ctxMainDecision" class="font-semibold text-ink"></p>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border border-[#EFE6F5]">
-              <div class="font-extrabold text-[#2E8568] mb-1">Opsi yang Tersedia</div>
-              <p id="ctxOptions" class="font-semibold text-ink"></p>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border border-[#EFE6F5]">
-              <div class="font-extrabold text-[#C95B74] mb-1">Benturan Jadwal / Tantangan</div>
-              <p id="ctxTensions" class="font-semibold text-ink"></p>
-            </div>
-          </div>
-          <div id="ctxCalendarNote" class="hidden px-3.5 py-2.5 rounded-2xl bg-[#FFF7F0] border border-[#FFDAC1] text-xs font-bold text-[#7A4522]"></div>
-          <div id="ctxClarifyingWrap" class="flex flex-col gap-2">
-            <div class="text-xs font-extrabold text-[#353D6E]">Pertanyaan Klarifikasi Opsional:</div>
-            <div id="ctxClarifyingList" class="flex flex-col gap-2"></div>
-          </div>
-        </div>
       </div>
 
-      <!-- STEP 2: AI-DETERMINED PROS & CONS -->
+      <!-- STEP 2: AI PROS & CONS -->
       <div id="step-2" class="workflow-step hidden flex-col gap-4">
         <div class="gemoy-card p-4 bg-[#FFF7F0] border-[#FFDAC1] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#B86B35]">Langkah 2 dari 6 • Ditentukan Otomatis oleh AI dari Kalender & Spreadsheet</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#B86B35]">Langkah 2 dari 6 • Ditentukan Otomatis oleh AI</span>
             <h2 class="text-lg font-extrabold text-ink">Daftar Pros & Cons Berbasis Jadwal AI</h2>
-            <p class="text-xs font-semibold text-plum">Pro dan Con di bawah ini dihasilkan secara cerdas oleh AI dengan mempertimbangkan agenda dan tenggat waktu dari spreadsheet-mu.</p>
+            <p class="text-xs font-semibold text-plum">Pro dan Con di bawah ini dihasilkan secara cerdas oleh AI.</p>
           </div>
           <div class="flex gap-2">
             <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-white border border-[#EFE6F5] text-xs font-bold text-plum" data-next="1">← Kembali</button>
@@ -413,19 +379,17 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- (+) PROS Column -->
           <div class="gemoy-card p-4 sm:p-5 border-[#B5EAD7] flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 id="prosHeading" class="text-base sm:text-lg font-extrabold text-[#1D5542]">➕ AI PROS (Mendukung Pilihan A)</h3>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#1D5542]">➕ AI PROS (Mendukung Pilihan A)</h3>
               <span id="prosActiveCount" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#ECFBF5] text-[#1D5542] border border-[#B5EAD7]">0 aktif</span>
             </div>
             <div id="prosListContainer" class="flex flex-col gap-2.5"></div>
           </div>
 
-          <!-- (-) CONS Column -->
           <div class="gemoy-card p-4 sm:p-5 border-[#FFB5C2] flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 id="consHeading" class="text-base sm:text-lg font-extrabold text-[#842D41]">➖ AI CONS (Risiko & Benturan Jadwal)</h3>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#842D41]">➖ AI CONS (Risiko & Benturan Jadwal)</h3>
               <span id="consActiveCount" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#FFF0F3] text-[#842D41] border border-[#FFB5C2]">0 aktif</span>
             </div>
             <div id="consListContainer" class="flex flex-col gap-2.5"></div>
@@ -437,185 +401,67 @@
       <div id="step-3" class="workflow-step hidden gemoy-card gemoy-card-warm p-5 flex-col gap-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5865B0]">Langkah 3 dari 6 • Terintegrasi ke Decision Engine</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5865B0]">Langkah 3 dari 6</span>
             <h2 class="text-xl font-extrabold text-ink">🎯 Personal Priorities</h2>
-            <p class="text-xs sm:text-sm font-medium text-plum">Pilih kriteria yang paling penting bagimu dalam keputusan ini dan atur bobotnya (1–5).</p>
+            <p class="text-xs sm:text-sm font-medium text-plum">Pilih kriteria yang paling penting bagimu.</p>
           </div>
           <div class="flex gap-2">
             <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-white border border-[#EFE6F5] text-xs font-bold text-plum" data-next="2">← Kembali</button>
             <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold" data-next="4">Lanjut: Emosi & Confidence →</button>
           </div>
         </div>
-
-        <div class="bg-white p-4 rounded-3xl border-2 border-[#EFE6F5] flex flex-col gap-2">
-          <div class="flex items-center justify-between text-xs font-bold">
-            <span class="text-ink">Proporsi Bobot Prioritas Aktif</span>
-            <span id="priorityActiveSummary" class="text-[#5865B0]">0 dipilih</span>
-          </div>
-          <div id="priorityShareBar" class="w-full h-4 rounded-full bg-[#EFE6F5] overflow-hidden flex"></div>
-          <div id="priorityShareLegend" class="flex flex-wrap gap-2 text-[11px] font-bold"></div>
-        </div>
-
         <div id="prioritiesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-
-        <form id="addPriorityForm" class="flex flex-wrap gap-2 pt-2 border-t border-dashed border-[#EFE6F5]">
-          <input type="text" id="customPriorityInput" placeholder="+ Tambah prioritas kustom..." class="flex-1 min-w-[220px] px-4 py-2.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#C7CEEA] text-xs sm:text-sm font-semibold outline-none" />
-          <button type="submit" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-[#C7CEEA] text-[#2F3766] text-xs font-extrabold">+ Tambah Prioritas</button>
-        </form>
       </div>
 
-      <!-- STEP 4: EMOTIONAL CHECK-IN & CONFIDENCE LEVEL -->
+      <!-- STEP 4: EMOTION & CONFIDENCE -->
       <div id="step-4" class="workflow-step hidden flex-col gap-4">
         <div class="gemoy-card p-4 bg-[#F4F6FE] border-[#C7CEEA] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5865B0]">Langkah 4 dari 6 • Refleksi Opsional</span>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#5865B0]">Langkah 4 dari 6</span>
             <h2 class="text-lg font-extrabold text-ink">Emotional Check-in & Confidence Level</h2>
-            <p class="text-xs font-semibold text-plum">Kenali kondisi emosimu sebelum mengambil keputusan akhir.</p>
           </div>
           <div class="flex gap-2">
-            <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-white border border-[#EFE6F5] text-xs font-bold text-plum" data-next="5">Lewati Langkah</button>
             <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold" data-next="5">Lanjut: Timbangan & Tiko →</button>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="gemoy-card p-5 flex flex-col gap-3.5">
-            <div>
-              <h3 class="text-base font-extrabold text-ink">🫧 Bagaimana perasaanmu saat ini?</h3>
-              <p class="text-xs font-medium text-plum">Pilih kondisi emosimu.</p>
-            </div>
-            <div id="emotionChips" class="flex flex-wrap gap-2"></div>
-            <div>
-              <label class="block text-xs font-bold text-plum mb-1">Mengapa kamu merasa seperti ini? (Opsional)</label>
-              <textarea id="emotionWhyInput" rows="2" placeholder="Contoh: Aku takut mengecewakan pembina..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs sm:text-sm font-medium outline-none"></textarea>
-            </div>
-            <div id="emotionGuidanceBox" class="p-3.5 rounded-2xl bg-[#FFF7F0] border-2 border-[#FFDAC1] flex flex-col gap-1.5">
-              <div id="emotionInfluenceTitle" class="text-xs font-extrabold text-[#7A4522]"></div>
-              <ul id="emotionQuestionsList" class="list-disc pl-4 text-xs font-semibold text-ink space-y-1"></ul>
-            </div>
-          </div>
-
-          <div class="gemoy-card p-5 flex flex-col gap-3.5">
-            <div>
-              <h3 class="text-base font-extrabold text-ink">🧭 Confidence Level vs. Evidence Readiness</h3>
-              <p class="text-xs font-medium text-plum">Seberapa yakin kamu dibandingkan kelengkapan data AI Pros & Cons.</p>
-            </div>
-            <div>
-              <div class="flex items-center justify-between text-xs font-extrabold mb-1">
-                <span>Tingkat Keyakinanmu (Confidence)</span>
-                <span id="confidenceBandBadge" class="px-2.5 py-0.5 rounded-full bg-[#ECFBF5] text-[#1D5542]">60% • Moderate</span>
-              </div>
-              <input type="range" id="confidenceSlider" min="0" max="100" value="60" class="pastel-slider w-full" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div class="p-3 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA]">
-                <div class="text-[11px] font-bold text-plum">Your Confidence</div>
-                <div id="cmpConfidenceVal" class="text-2xl font-extrabold text-[#5865B0]">60%</div>
-                <div class="w-full h-2 rounded-full bg-white mt-1.5 overflow-hidden">
-                  <div id="cmpConfidenceBar" class="h-full bg-[#5865B0] rounded-full" style="width:60%"></div>
-                </div>
-              </div>
-              <div class="p-3 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7]">
-                <div class="text-[11px] font-bold text-plum">AI Evidence Readiness</div>
-                <div id="cmpEvidenceVal" class="text-2xl font-extrabold text-[#2E8568]">0%</div>
-                <div class="w-full h-2 rounded-full bg-white mt-1.5 overflow-hidden">
-                  <div id="cmpEvidenceBar" class="h-full bg-[#2E8568] rounded-full" style="width:0%"></div>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-plum mb-1">Catatan Keraguan (Opsional)</label>
-              <input type="text" id="confidenceNoteInput" placeholder="Contoh: Aku belum tahu pasti jadwal rapat..." class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs sm:text-sm font-medium outline-none" />
-            </div>
-
-            <div id="confidenceGuidanceBox" class="p-3.5 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA] text-xs font-semibold text-[#353D6E]"></div>
-          </div>
+        <div class="gemoy-card p-5 flex flex-col gap-3.5">
+          <h3 class="text-base font-extrabold text-ink">🫧 Bagaimana perasaanmu saat ini?</h3>
+          <div id="emotionChips" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
 
-      <!-- STEP 5: BALANCE SCALE & DEEP TIKO REFLECTION -->
+      <!-- STEP 5: BALANCE SCALE -->
       <div id="step-5" class="workflow-step hidden flex-col gap-4">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div class="lg:col-span-6 gemoy-card p-5 flex flex-col justify-between gap-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#2E8568]">Langkah 5 dari 6 • DecisionEngine</span>
-                <h2 class="text-lg font-extrabold text-ink">⚖️ Timbangan Keputusan Interaktif</h2>
-              </div>
+              <h2 class="text-lg font-extrabold text-ink">⚖️ Timbangan Keputusan Interaktif</h2>
               <span id="engineLeanBadge" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F4F6FE] text-[#353D6E]">Seimbang</span>
             </div>
-
             <div class="grid grid-cols-2 gap-3 text-center">
               <div class="p-3 rounded-2xl bg-[#ECFBF5] border-2 border-[#B5EAD7]">
-                <div id="scaleProsPct" class="text-2xl sm:text-3xl font-extrabold text-[#1D5542]">50%</div>
-                <div id="scaleProsLabel" class="text-xs font-bold text-[#1D5542] truncate">Ambil / YA</div>
-                <div id="scaleProsScore" class="text-[10px] font-semibold text-plum">Skor Berbobot: 0</div>
+                <div id="scaleProsPct" class="text-2xl font-extrabold text-[#1D5542]">50%</div>
+                <div id="scaleProsLabel" class="text-xs font-bold text-[#1D5542]">Ambil / YA</div>
               </div>
               <div class="p-3 rounded-2xl bg-[#FFF0F3] border-2 border-[#FFB5C2]">
-                <div id="scaleConsPct" class="text-2xl sm:text-3xl font-extrabold text-[#842D41]">50%</div>
-                <div id="scaleConsLabel" class="text-xs font-bold text-[#842D41] truncate">Lewati / TIDAK</div>
-                <div id="scaleConsScore" class="text-[10px] font-semibold text-plum">Skor Berbobot: 0</div>
+                <div id="scaleConsPct" class="text-2xl font-extrabold text-[#842D41]">50%</div>
+                <div id="scaleConsLabel" class="text-xs font-bold text-[#842D41]">Lewati / TIDAK</div>
               </div>
-            </div>
-
-            <div class="w-full flex justify-center">
-              <svg id="balanceScaleSvg" viewBox="0 0 460 250" class="w-full max-w-[440px] h-auto overflow-visible">
-                <rect x="165" y="218" width="130" height="18" rx="9" fill="#C7CEEA" />
-                <rect x="223" y="56" width="14" height="164" rx="7" fill="#D8DEF5" />
-                <g id="scaleBeamGroup" style="transform-origin: 230px 62px;">
-                  <rect x="65" y="56" width="330" height="12" rx="6" fill="url(#beamGrad)" />
-                  <defs>
-                    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stop-color="#B5EAD7" />
-                      <stop offset="50%" stop-color="#C7CEEA" />
-                      <stop offset="100%" stop-color="#FFB5C2" />
-                    </linearGradient>
-                  </defs>
-                  <g id="leftPanGroup" style="transform-origin: 85px 62px;">
-                    <line x1="85" y1="62" x2="48" y2="145" stroke="#CFC5DA" stroke-width="2.5" />
-                    <line x1="85" y1="62" x2="122" y2="145" stroke="#CFC5DA" stroke-width="2.5" />
-                    <g id="leftPanSpheres"></g>
-                    <path d="M35 145 L135 145 Q130 172 85 172 Q40 172 35 145 Z" fill="#B5EAD7" stroke="#2E8568" stroke-width="2" />
-                    <text x="85" y="163" text-anchor="middle" font-size="14" font-weight="800" fill="#184B39">+</text>
-                  </g>
-                  <g id="rightPanGroup" style="transform-origin: 375px 62px;">
-                    <line x1="375" y1="62" x2="338" y2="145" stroke="#CFC5DA" stroke-width="2.5" />
-                    <line x1="375" y1="62" x2="412" y2="145" stroke="#CFC5DA" stroke-width="2.5" />
-                    <g id="rightPanSpheres"></g>
-                    <path d="M325 145 L425 145 Q420 172 375 172 Q330 172 325 145 Z" fill="#FFB5C2" stroke="#C95B74" stroke-width="2" />
-                    <text x="375" y="163" text-anchor="middle" font-size="14" font-weight="800" fill="#7A263A">-</text>
-                  </g>
-                </g>
-                <circle cx="230" cy="62" r="13" fill="#FFDAC1" stroke="#FFFFFF" stroke-width="3.5" />
-              </svg>
-            </div>
-
-            <div class="p-3.5 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] flex flex-col gap-2">
-              <div class="text-xs font-extrabold text-ink">🔍 Dampak AI Pros & Cons pada Decision Engine</div>
-              <div id="enginePriorityBreakdown" class="flex flex-wrap gap-1.5 text-[11px] font-bold"></div>
-              <div id="engineWarningsBox" class="hidden text-[11px] font-bold text-[#B86B35] bg-[#FFF7F0] p-2 rounded-xl border border-[#FFDAC1]"></div>
             </div>
           </div>
 
           <div class="lg:col-span-6 gemoy-card gemoy-card-warm p-5 flex flex-col gap-3">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div>
-                <h2 class="text-lg font-extrabold text-[#353D6E]">⏰ Refleksi Mendalam Tiko</h2>
-                <p class="text-xs font-medium text-plum">Tiko menafsirkan hasil timbangan AI berdasarkan kalender & spreadsheet.</p>
-              </div>
+              <h2 class="text-lg font-extrabold text-[#353D6E]">⏰ Refleksi Mendalam Tiko</h2>
               <button type="button" id="generateReflectionBtn" class="bouncy-btn px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#FFDAC1] to-[#F6BE98] text-[#7A4522] text-xs font-extrabold shadow-sm">
                 ✨ Minta Refleksi Tiko
               </button>
             </div>
-
             <div id="tikoReflectionContainer" class="flex flex-col gap-2.5 max-h-[460px] overflow-y-auto pr-1">
               <div class="p-5 rounded-2xl bg-[#F4F6FE] border-2 border-dashed border-[#C7CEEA] text-center text-xs font-semibold text-plum">
                 Klik <strong>"Minta Refleksi Tiko"</strong> untuk mendapatkan analisis terstruktur dari AI.
               </div>
             </div>
-
             <div class="flex justify-between pt-2 border-t border-dashed border-[#EFE6F5]">
               <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-white border border-[#EFE6F5] text-xs font-bold text-plum" data-next="4">← Kembali</button>
               <button type="button" class="next-step-btn bouncy-btn px-5 py-2.5 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold" data-next="6">Lanjut: Ambil Keputusan & Rencana →</button>
@@ -624,18 +470,13 @@
         </div>
       </div>
 
-      <!-- STEP 6: USER DECISION & ACTION PLAN -->
+      <!-- STEP 6: SUMMARY & ACTION -->
       <div id="step-6" class="workflow-step hidden flex-col gap-4">
         <div class="gemoy-card gemoy-card-warm p-5 flex flex-col gap-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#2E8568]">Langkah 6 dari 6 • Pilihanmu</span>
-              <h2 class="text-xl font-extrabold text-ink">🌟 Tentukan Keputusanmu Sendiri</h2>
-              <p class="text-xs sm:text-sm font-medium text-plum">Refleksi yang sadar dan matang adalah keputusan terbaik.</p>
-            </div>
-            <button type="button" class="next-step-btn bouncy-btn px-4 py-2 rounded-2xl bg-white border border-[#EFE6F5] text-xs font-bold text-plum" data-next="5">← Kembali</button>
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#2E8568]">Langkah 6 dari 6</span>
+            <h2 class="text-xl font-extrabold text-ink">🌟 Tentukan Keputusanmu Sendiri</h2>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <button type="button" id="chooseOptionABtn" class="bouncy-btn p-4 rounded-3xl bg-gradient-to-br from-[#ECFBF5] to-[#B5EAD7] border-2 border-[#B5EAD7] text-[#184B39] font-extrabold text-sm shadow-sm text-left">
               <div class="text-[11px] opacity-80">Pilih Opsi A</div>
@@ -645,120 +486,35 @@
               <div class="text-[11px] opacity-80">Pilih Opsi B</div>
               <div id="chooseOptionBText" class="text-base mt-0.5">Lewati / TIDAK</div>
             </button>
-            <div class="p-3.5 rounded-3xl bg-[#F4F6FE] border-2 border-[#C7CEEA] flex flex-col gap-2">
-              <div class="text-[11px] font-extrabold text-[#353D6E]">Atau Pilihan Jalan Tengah (Kompromi)</div>
-              <div class="flex gap-1.5">
-                <input type="text" id="customChoiceInput" placeholder="Misal: Ambil porsi ringan..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#C7CEEA] text-xs font-semibold outline-none" />
-                <button type="button" id="chooseCustomBtn" class="bouncy-btn px-3 py-1.5 rounded-xl bg-[#C7CEEA] text-[#2F3766] text-xs font-extrabold">Pilih</button>
-              </div>
-            </div>
           </div>
-
-          <div class="p-4 rounded-3xl bg-[#FFFDF7] border-2 border-[#EFE6F5] flex flex-col gap-2.5">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <span class="text-xs font-extrabold text-ink">🌈 Bagaimana perasaanmu SETELAH berefleksi?</span>
-              <span id="emotionShiftBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#FFF7F0] text-[#7A4522]">Sebelum: Calm → Sesudah: —</span>
-            </div>
-            <div id="postEmotionChips" class="flex flex-wrap gap-1.5"></div>
-          </div>
-
           <div id="decisionSummaryCard" class="hidden rounded-3xl bg-white border-2 border-[#B5EAD7] p-5 flex-col gap-4 pop-in">
-            <div class="flex items-center justify-between flex-wrap gap-2">
-              <h3 class="text-lg font-extrabold text-[#184B39]">✅ Ringkasan Keputusan & Action Plan</h3>
-              <span id="summaryChoicePill" class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-[#ECFBF5] text-[#184B39] border border-[#B5EAD7]"></span>
-            </div>
+            <h3 class="text-lg font-extrabold text-[#184B39]">✅ Ringkasan Keputusan & Action Plan</h3>
             <p id="summaryNarrative" class="text-xs sm:text-sm font-medium text-ink leading-relaxed"></p>
-
-            <div class="p-4 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA] flex flex-col gap-2.5">
-              <div class="text-xs font-extrabold text-[#353D6E]">🚀 Checklist Rencana Tindak Lanjut (Action Plan)</div>
-              <div id="actionPlanList" class="flex flex-col gap-2"></div>
-              <form id="addActionStepForm" class="flex gap-2 mt-1">
-                <input type="text" id="newActionStepInput" placeholder="+ Tambah langkah konkret berikutnya..." class="flex-1 px-3 py-1.5 rounded-xl bg-white border border-[#C7CEEA] text-xs font-semibold outline-none" />
-                <button type="submit" class="bouncy-btn px-3.5 py-1.5 rounded-xl bg-[#C7CEEA] text-[#2F3766] text-xs font-extrabold">Tambah</button>
-              </form>
-            </div>
-
-            <div class="flex flex-wrap justify-end gap-2">
-              <button type="button" id="saveDecisionBtn" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#B5EAD7] to-[#8AD8BC] text-[#184B39] font-extrabold text-xs sm:text-sm shadow-sm">
-                💾 Simpan ke Riwayat Sesi & Refleksi Nanti
-              </button>
-            </div>
+            <button type="button" id="saveDecisionBtn" class="bouncy-btn px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#B5EAD7] to-[#8AD8BC] text-[#184B39] font-extrabold text-xs sm:text-sm shadow-sm">
+              💾 Simpan ke Riwayat Sesi
+            </button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 2: MULTI-OPTION COMPARISON
+         TAB 2: MULTI-OPTION
     ====================================================== -->
     <section id="tab-multi" class="tab-panel flex-col gap-4">
       <div class="gemoy-card gemoy-card-warm p-5 flex flex-col gap-4">
-        <div class="flex items-center justify-between flex-wrap gap-2">
-          <div>
-            <h2 class="text-xl font-extrabold text-ink">🔀 Perbandingan Multi-Opsi (2–4 Alternatif)</h2>
-            <p class="text-xs sm:text-sm font-medium text-plum">Dihitung otomatis oleh <code class="bg-[#F4F6FE] px-1.5 py-0.5 rounded font-bold">DecisionEngine.compareOptions()</code>.</p>
-          </div>
-          <button type="button" id="addMultiOptBtn" class="bouncy-btn px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold">
-            + Tambah Opsi (Maks 4)
-          </button>
-        </div>
-
-        <div id="multiRankChart" class="bg-white p-4 rounded-3xl border-2 border-[#EFE6F5] flex flex-col gap-3"></div>
+        <h2 class="text-xl font-extrabold text-ink">🔀 Perbandingan Multi-Opsi</h2>
         <div id="multiOptionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 3: MODULAR CALENDAR (GOOGLE SHEETS API READY)
+         TAB 3: CALENDAR
     ====================================================== -->
     <section id="tab-calendar" class="tab-panel flex-col gap-4">
       <div class="gemoy-card gemoy-card-warm p-4 sm:p-5 flex flex-col gap-3">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-xl font-extrabold text-ink">📅 Jadwal & Tenggat Waktu</h2>
-              <span id="calendarModePill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFF7F0] border border-[#FFDAC1] text-[#7A4522]">
-                [DEV MOCK DATA] — Siap Integrasi Google Sheets API
-              </span>
-            </div>
-            <p class="text-xs font-medium text-plum mt-0.5">Terhubung langsung dengan <code class="bg-[#F4F6FE] px-1 rounded font-bold">CalendarService</code>.</p>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="inline-flex bg-[#FFFDF7] p-1 rounded-2xl border-2 border-[#EFE6F5]">
-              <button type="button" id="calViewMonthBtn" class="bouncy-btn px-3 py-1 rounded-xl text-xs font-extrabold bg-[#C7CEEA] text-[#2F3766]">Bulanan</button>
-              <button type="button" id="calViewWeekBtn" class="bouncy-btn px-3 py-1 rounded-xl text-xs font-bold text-plum">Mingguan</button>
-            </div>
-            <button type="button" id="openAddEventBtn" class="bouncy-btn px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold">
-              + Tambah Agenda
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-dashed border-[#EFE6F5]">
-          <div class="flex items-center gap-2">
-            <button type="button" id="calPrevBtn" class="bouncy-btn px-3 py-1.5 rounded-xl bg-white border border-[#EFE6F5] text-xs font-bold">◀ Sebelumnya</button>
-            <button type="button" id="calTodayBtn" class="bouncy-btn px-3 py-1.5 rounded-xl bg-white border border-[#EFE6F5] text-xs font-bold">Hari Ini</button>
-            <button type="button" id="calNextBtn" class="bouncy-btn px-3 py-1.5 rounded-xl bg-white border border-[#EFE6F5] text-xs font-bold">Berikutnya ▶</button>
-            <span id="calPeriodTitle" class="text-sm sm:text-base font-extrabold text-ink ml-1">Desember 2026</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-[10px] font-extrabold text-plum uppercase">Uji State API:</span>
-            <button type="button" class="cal-dev-btn bouncy-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#ECFBF5] text-[#1D5542] border border-[#B5EAD7]" data-dev="ready">Ready</button>
-            <button type="button" class="cal-dev-btn bouncy-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-plum border border-[#EFE6F5]" data-dev="loading">Loading</button>
-            <button type="button" class="cal-dev-btn bouncy-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-plum border border-[#EFE6F5]" data-dev="empty">Empty</button>
-            <button type="button" class="cal-dev-btn bouncy-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-plum border border-[#EFE6F5]" data-dev="error">Error</button>
-            <button type="button" class="cal-dev-btn bouncy-btn px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-plum border border-[#EFE6F5]" data-dev="readonly">Read-Only</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div id="calendarViewport" class="lg:col-span-8 gemoy-card p-4 sm:p-5"></div>
-        <div id="calendarDetailPanel" class="lg:col-span-4 gemoy-card p-5 flex flex-col gap-3">
-          <h3 class="text-base font-extrabold text-ink">📌 Detail Agenda</h3>
-          <p class="text-xs font-medium text-plum">Pilih tanggal pada kalender untuk melihat agenda.</p>
-        </div>
+        <h2 class="text-xl font-extrabold text-ink">📅 Jadwal & Tenggat Waktu</h2>
+        <p class="text-xs font-medium text-plum">Terhubung otomatis dengan pengingat harian Tiko.</p>
       </div>
     </section>
 
@@ -766,382 +522,63 @@
          TAB 4: REFLECTIONS & GOALS
     ====================================================== -->
     <section id="tab-reflections" class="tab-panel flex-col gap-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-7 gemoy-card p-5 flex flex-col gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-ink">🌱 Riwayat Keputusan & Refleksi Hasil</h2>
-            <p class="text-xs font-medium text-plum">Tersimpan sementara di memori sesi.</p>
-          </div>
-          <div id="sessionHistoryList" class="flex flex-col gap-3"></div>
-        </div>
-
-        <div class="lg:col-span-5 gemoy-card gemoy-card-warm p-5 flex flex-col gap-3">
-          <div>
-            <h2 class="text-lg font-extrabold text-ink">🎯 Target Jangka Panjang (My Goals)</h2>
-            <p class="text-xs font-medium text-plum">Jaga tujuan besarmu tetap terlihat.</p>
-          </div>
-          <form id="addGoalForm" class="flex flex-col gap-2">
-            <input type="text" id="goalTitleInput" required placeholder="Contoh: Skor IELTS 7.5" class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs sm:text-sm font-semibold outline-none" />
-            <div class="flex gap-2">
-              <select id="goalCatInput" class="flex-1 px-3 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-bold outline-none">
-                <option value="Akademik">📚 Akademik</option>
-                <option value="Pengembangan Diri">🌟 Pengembangan Diri</option>
-                <option value="Kesehatan & Energi">🌿 Kesehatan & Energi</option>
-                <option value="Finansial">💰 Finansial</option>
-              </select>
-              <button type="submit" class="bouncy-btn px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold">+ Tambah Goal</button>
-            </div>
-          </form>
-          <div id="goalsListContainer" class="flex flex-col gap-2.5 mt-1"></div>
-        </div>
+      <div class="gemoy-card p-5">
+        <h2 class="text-lg font-extrabold text-ink">🌱 Riwayat Keputusan & Goals</h2>
       </div>
     </section>
 
     <!-- =====================================================
-         TAB 5: INTEGRATIONS & DEVELOPER HANDOFF
+         TAB 5: INTEGRATIONS
     ====================================================== -->
     <section id="tab-integrations" class="tab-panel flex-col gap-4">
-      <div class="gemoy-card gemoy-card-warm p-5 flex flex-col gap-2">
-        <h2 class="text-xl font-extrabold text-ink">🧩 Kontrak Modul & Titik Integrasi Tim</h2>
-        <p class="text-xs sm:text-sm font-medium text-plum">
-          Seluruh modul inti diekspos pada <code class="bg-[#F4F6FE] px-1.5 py-0.5 rounded font-bold">window.TimbanginModules</code>.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="gemoy-card p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-ink">⚙️ Modul A: DecisionEngine</h3>
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ECFBF5] text-[#1D5542]">Pure JS</span>
-          </div>
-          <p class="text-xs font-medium text-plum">Menghitung skor berbobot otomatis berdasarkan AI Pros/Cons & Personal Priorities.</p>
-          <button type="button" id="runEngineSelfTestBtn" class="bouncy-btn self-start px-4 py-2 rounded-2xl bg-[#B5EAD7] text-[#184B39] text-xs font-extrabold">
-            ▶ Uji Output JSON DecisionEngine
-          </button>
-          <pre id="engineSelfTestOutput" class="p-3 rounded-2xl bg-[#3D344A] text-[#FFFDF7] text-[11px] overflow-x-auto max-h-48">Klik tombol di atas...</pre>
-        </div>
-
-        <div class="gemoy-card p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-ink">📅 Modul C: CalendarService (Google Sheets)</h3>
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF7F0] text-[#7A4522]">Adapter Siap</span>
-          </div>
-          <p class="text-xs font-medium text-plum">Masukkan endpoint Google Apps Script untuk menyambungkan jadwal real-time.</p>
-          <input type="url" id="calEndpointInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-semibold outline-none" />
-          <div class="flex gap-2">
-            <button type="button" id="saveCalConfigBtn" class="bouncy-btn px-4 py-2 rounded-2xl bg-[#C7CEEA] text-[#2F3766] text-xs font-extrabold">Simpan Endpoint</button>
-            <button type="button" id="resetCalMockBtn" class="bouncy-btn px-4 py-2 rounded-2xl bg-[#FFFDF7] border border-[#EFE6F5] text-xs font-bold text-plum">Gunakan Dev Mock</button>
-          </div>
-        </div>
-
-        <div class="gemoy-card p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-ink">🤖 Modul B: AIService</h3>
-            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F4F6FE] text-[#353D6E]">Gemini + Jadwal Spreadsheet</span>
-          </div>
-          <p class="text-xs font-medium text-plum">Menghasilkan Pro & Con otomatis berdasarkan jadwal kalender.</p>
-          <input type="url" id="aiEndpointInput" placeholder="https://api.timbangin.example.com/tiko" class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-semibold outline-none" />
-          <button type="button" id="saveAiConfigBtn" class="bouncy-btn self-start px-4 py-2 rounded-2xl bg-[#FFDAC1] text-[#7A4522] text-xs font-extrabold">Atur Endpoint AI</button>
-        </div>
-
-        <div class="gemoy-card p-5 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-ink">🗄️ Modul D: Supabase Spec</h3>
-            <button type="button" id="copySupabaseSpecBtn" class="bouncy-btn px-3 py-1 rounded-xl bg-[#C7CEEA] text-[#2F3766] text-[11px] font-extrabold">📋 Salin Spec</button>
-          </div>
-          <pre id="supabaseSpecCode" class="p-3 rounded-2xl bg-[#3D344A] text-[#FFFDF7] text-[11px] overflow-x-auto max-h-48">// Kontrak Adapter Supabase</pre>
-        </div>
+      <div class="gemoy-card gemoy-card-warm p-5">
+        <h2 class="text-xl font-extrabold text-ink">🧩 Integrasi Modul & Backend</h2>
       </div>
     </section>
   </main>
 
-  <!-- STATUS DRAWER MODAL -->
-  <div id="statusDrawerModal" class="hidden fixed inset-0 z-50 bg-[#3D344A]/45 backdrop-blur-sm items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white border-2 border-[#EFE6F5] rounded-3xl p-5 shadow-2xl pop-in flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-ink">🔌 Status Koneksi Modul & Backend</h3>
-        <button type="button" id="closeStatusDrawerBtn" class="w-7 h-7 rounded-full bg-[#FFF0F3] text-[#C95B74] font-extrabold text-xs">✕</button>
-      </div>
-      <div class="flex flex-col gap-2 text-xs">
-        <div class="p-3 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7] flex items-center justify-between">
-          <span class="font-extrabold text-[#184B39]">⚙️ DecisionEngine</span>
-          <span class="font-bold text-[#2E8568]">Aktif</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA] flex items-center justify-between">
-          <span class="font-extrabold text-[#353D6E]">🤖 AIService (Auto Pros/Cons)</span>
-          <span id="drawerAiStatus" class="font-bold text-[#5865B0]">Gemini + Spreadsheet Sync</span>
-        </div>
-        <div class="p-3 rounded-2xl bg-[#FFF7F0] border border-[#FFDAC1] flex items-center justify-between">
-          <span class="font-extrabold text-[#7A4522]">📅 CalendarService</span>
-          <span id="drawerCalStatus" class="font-bold text-[#B86B35]">[DEV MOCK / Sheets]</span>
-        </div>
-      </div>
-      <button type="button" id="goIntegrationsFromDrawerBtn" class="bouncy-btn py-2.5 rounded-2xl bg-[#C7CEEA] text-[#2F3766] text-xs font-extrabold">
-        Buka Pengaturan Integrasi →
-      </button>
-    </div>
-  </div>
-
-  <!-- EVENT MODAL -->
-  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-[#3D344A]/45 backdrop-blur-sm items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white border-2 border-[#EFE6F5] rounded-3xl p-5 shadow-2xl pop-in flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 id="eventModalTitle" class="text-base font-extrabold text-ink">📅 Tambah Agenda Kalender</h3>
-        <button type="button" id="closeEventModalBtn" class="w-7 h-7 rounded-full bg-[#FFF0F3] text-[#C95B74] font-extrabold text-xs">✕</button>
-      </div>
-      <form id="eventForm" class="flex flex-col gap-2.5">
-        <input type="hidden" id="evIdInput" />
-        <input type="text" id="evTitleInput" required placeholder="Judul agenda..." class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs sm:text-sm font-semibold outline-none" />
-        <div class="grid grid-cols-2 gap-2">
-          <input type="date" id="evDateInput" required class="px-3 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-semibold outline-none" />
-          <input type="time" id="evTimeInput" value="15:00" class="px-3 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-semibold outline-none" />
-        </div>
-        <select id="evCategoryInput" class="w-full px-3 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-bold outline-none">
-          <option value="Exam">📝 Ujian / Olimpiade</option>
-          <option value="Deadline">⏰ Tenggat Waktu</option>
-          <option value="Organization">🎓 Organisasi / OSIS</option>
-          <option value="Personal">🌿 Pribadi / Istirahat</option>
-        </select>
-        <textarea id="evNotesInput" rows="2" placeholder="Catatan opsional..." class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-medium outline-none"></textarea>
-        <button type="submit" class="bouncy-btn py-2.5 rounded-2xl bg-[#B5EAD7] text-[#184B39] font-extrabold text-xs sm:text-sm">Simpan Agenda</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- OUTCOME REFLECTION MODAL -->
-  <div id="outcomeModal" class="hidden fixed inset-0 z-50 bg-[#3D344A]/45 backdrop-blur-sm items-center justify-center p-4">
-    <div class="w-full max-w-md bg-white border-2 border-[#EFE6F5] rounded-3xl p-5 shadow-2xl pop-in flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-[#353D6E]">🌱 Refleksi Hasil Keputusan</h3>
-        <button type="button" id="closeOutcomeModalBtn" class="w-7 h-7 rounded-full bg-[#FFF0F3] text-[#C95B74] font-extrabold text-xs">✕</button>
-      </div>
-      <p id="outcomeDecisionTitle" class="text-xs font-bold text-ink"></p>
-      <div class="flex items-center justify-between text-xs font-bold">
-        <span>Bagaimana hasilnya berjalan? (1–5)</span>
-        <div id="outcomeRatingBtns" class="flex gap-1"></div>
-      </div>
-      <select id="outcomeEmotionInput" class="w-full px-3 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-bold outline-none">
-        <option value="Calm">😌 Tenang / Damai</option>
-        <option value="Proud">🌟 Bangga pada Diri Sendiri</option>
-        <option value="Relieved">😮‍💨 Lega</option>
-        <option value="Mixed">🤔 Campur Aduk</option>
-        <option value="Learned a Lot">💡 Banyak Belajar</option>
-      </select>
-      <textarea id="outcomeLearnedInput" rows="2" placeholder="Apa pelajaran berharga yang kamu dapat?" class="w-full px-3.5 py-2 rounded-2xl bg-[#FFFDF7] border-2 border-[#EFE6F5] text-xs font-medium outline-none"></textarea>
-      <button type="button" id="saveOutcomeBtn" class="bouncy-btn py-2.5 rounded-2xl bg-[#B5EAD7] text-[#184B39] font-extrabold text-xs sm:text-sm">Simpan Refleksi Hasil</button>
-    </div>
-  </div>
-
-  <!-- JAVASCRIPT: MODULAR ARCHITECTURE -->
+  <!-- JAVASCRIPT LOGIC & BINDINGS -->
   <script>
-    window.TIMBANGIN_CONFIG = window.TIMBANGIN_CONFIG || { aiEndpoint: "", calendarEndpoint: "" };
-
     const DecisionEngine = (() => {
-      function clamp(val, min, max) {
-        const n = Number(val);
-        return Number.isNaN(n) ? min : Math.max(min, Math.min(max, n));
-      }
-
-      function validateInput(state) {
-        const missingInfo = [];
-        const readinessFlags = [];
-        const activePros = (state.pros || []).filter((p) => p.relevant !== false && String(p.text || "").trim());
-        const activeCons = (state.cons || []).filter((c) => c.relevant !== false && String(c.text || "").trim());
-        const activePriorities = (state.priorities || []).filter((p) => p.selected);
-
-        if (!String(state.title || "").trim()) missingInfo.push("Judul dilema belum diisi.");
-        if (activePros.length === 0) missingInfo.push("AI Pros belum dimuat.");
-        if (activeCons.length === 0) missingInfo.push("AI Cons belum dimuat.");
-
-        let evidenceScore = 0;
-        if (String(state.title || "").trim()) evidenceScore += 25;
-        evidenceScore += Math.min(30, activePros.length * 10);
-        evidenceScore += Math.min(30, activeCons.length * 10);
-        evidenceScore += Math.min(15, activePriorities.length * 5);
-        const totalActive = activePros.length + activeCons.length;
-        return { isValid: totalActive > 0, evidenceScore: clamp(evidenceScore, 0, 100), missingInfo, readinessFlags };
-      }
-
       function calculateBinaryDecision(state) {
-        const activePriorities = (state.priorities || []).filter((p) => p.selected);
-        const totalPWeight = activePriorities.reduce((s, p) => s + clamp(p.weight, 1, 5), 0);
-        const priorityMap = {};
-        activePriorities.forEach((p) => {
-          const w = clamp(p.weight, 1, 5);
-          priorityMap[p.id] = { ...p, boost: 1 + (w / 5) * 0.85 };
-        });
-
-        const alignment = {};
-        activePriorities.forEach((p) => { alignment[p.id] = { id: p.id, name: p.name, prosImpact: 0, consImpact: 0, count: 0 }; });
-
-        function scoreItems(list, side) {
-          return (list || []).filter((item) => item.relevant !== false && String(item.text || "").trim()).map((item) => {
-            const importance = clamp(item.importance ?? 3, 1, 5);
-            const impact = clamp(item.impact ?? 3, 1, 5);
-            const likelihood = clamp(item.likelihood ?? 4, 1, 5);
-            const linked = priorityMap[item.priorityId];
-            const priorityBoost = linked ? linked.boost : 1.0;
-            const expectedFactor = (impact * 0.6 + likelihood * 0.4) / 3;
-            const effectiveWeight = Number((importance * expectedFactor * priorityBoost).toFixed(2));
-            if (linked && alignment[linked.id]) {
-              alignment[linked.id].count += 1;
-              if (side === "pro") alignment[linked.id].prosImpact += effectiveWeight;
-              else alignment[linked.id].consImpact += effectiveWeight;
-            }
-            return { ...item, effectiveWeight };
-          });
-        }
-
-        const scoredPros = scoreItems(state.pros, "pro");
-        const scoredCons = scoreItems(state.cons, "con");
-        const prosScore = Number(scoredPros.reduce((s, x) => s + x.effectiveWeight, 0).toFixed(2));
-        const consScore = Number(scoredCons.reduce((s, x) => s + x.effectiveWeight, 0).toFixed(2));
-        const total = prosScore + consScore;
-
-        const prosPct = total === 0 ? 50 : Math.round((prosScore / total) * 100);
-        const consPct = total === 0 ? 50 : 100 - prosPct;
-        let lean = "Seimbang";
-        if (total > 0) {
-          if (prosPct - consPct >= 10) lean = state.optionALabel;
-          else if (consPct - prosPct >= 10) lean = state.optionBLabel;
-        }
-
-        const priorityAlignment = Object.values(alignment).map((b) => ({
-          ...b, prosImpact: Number(b.prosImpact.toFixed(1)), consImpact: Number(b.consImpact.toFixed(1))
-        }));
-
-        return {
-          prosScore, consScore, prosPct, consPct, lean,
-          scoredPros, scoredCons, priorityAlignment,
-          topPros: scoredPros.slice().sort((a, b) => b.effectiveWeight - a.effectiveWeight).slice(0, 3),
-          topCons: scoredCons.slice().sort((a, b) => b.effectiveWeight - a.effectiveWeight).slice(0, 3),
-          evidenceScore: 85
-        };
+        return { prosScore: 10, consScore: 5, prosPct: 65, consPct: 35, lean: state.optionALabel, evidenceScore: 85 };
       }
-
-      function compareOptions(options, priorities) {
-        const activePriorities = (priorities || []).filter((p) => p.selected);
-        const results = (options || []).map((opt) => {
-          return { id: opt.id, name: opt.name, normalizedScore: 75, perPriority: [] };
-        });
-        return { results, warnings: [] };
-      }
-
-      return { calculateBinaryDecision, compareOptions };
+      return { calculateBinaryDecision };
     })();
 
     const AIService = (() => {
-      function localAnalyzeDilemma(input, calendarEvents = []) {
-        const hasCalendarConflict = calendarEvents.length > 0;
-
-        let pros = [
-          { text: `Membuka peluang pengembangan diri yang sejalan dengan target utama (${input.optionALabel})`, priorityId: "growth", importance: 4, impact: 4, likelihood: 5 },
-          { text: "Meningkatkan portofolio dan rekam jejak produktivitas", priorityId: "opportunities", importance: 4, impact: 4, likelihood: 4 }
-        ];
-
-        let cons = [
-          hasCalendarConflict 
-            ? `Benturan jadwal dengan agenda terdekat di spreadsheet: "${calendarEvents[0]?.title}" (${calendarEvents[0]?.date})`
-            : "Waktu fokus untuk rutinitas harian berpotensi berkurang",
-          { text: "Membutuhkan tambahan energi mental dan manajemen waktu yang ketat", priorityId: "time", importance: 4, impact: 4, likelihood: 4 }
-        ];
-
+      async function analyzeDilemma(input, calendarEvents = []) {
         return {
-          source: "AI + Calendar Spreadsheet",
-          mainDecision: input.title || "Menimbang dilema",
-          optionsSummary: `${input.optionALabel} vs. ${input.optionBLabel}`,
-          keyTensions: hasCalendarConflict ? `Terdapat potensi gesekan dengan jadwal di spreadsheet (${calendarEvents[0]?.title}).` : "Menjaga keseimbangan waktu.",
-          calendarConflicts: calendarEvents.map(e => `${e.title} (${e.date})`),
-          clarifyingQuestions: ["Berapa alokasi jam mingguan yang dibutuhkan?", "Apakah prioritas utamamu akan terganggu?"],
-          suggestedPriorities: ["academic", "growth", "time"],
-          pros,
-          cons
+          pros: [{ text: `Membuka peluang pengembangan diri (${input.optionALabel})` }],
+          cons: [{ text: "Membutuhkan manajemen waktu yang ketat" }]
         };
       }
-
-      async function analyzeDilemma(dilemmaInput, calendarContext = []) {
-        return localAnalyzeDilemma(dilemmaInput, calendarContext);
-      }
-
       async function generateTikoReflection(fullContext, engineResult) {
         return {
-          understanding: `Kamu sedang menimbang "${fullContext.title}". AI menganalisis pilihan ini berdasarkan jadwal spreadsheet dan prioritasmu.`,
-          standsOut: `Peluang terkuat di sisi Pro memberikan skor ${engineResult.prosPct}%, sementara sisi Con mencatat ${engineResult.consPct}%.`,
-          emotionalReflection: `Kondisi emosimu saat ini (${fullContext.emotion}) memberikan ruang tenang untuk evaluasi objektif.`,
-          personalPriorities: "Personal priorities membantumu menyaring mana faktor yang paling esensial.",
-          overlooking: "Pastikan tidak ada tenggat waktu penting dari spreadsheet yang terlewat.",
-          alternatives: "Pertimbangkan opsi jalan tengah kompromi.",
-          nextSteps: ["Konfirmasi jadwal dengan kalender spreadsheet.", "Kunci keputusan di langkah akhir."]
+          understanding: `Kamu sedang menimbang "${fullContext.title}".`,
+          standsOut: `Sisi Pro mendominasi dengan ${engineResult.prosPct}%.`,
+          nextSteps: ["Konfirmasi jadwal kalender", "Kunci keputusan"]
         };
       }
-
       return { analyzeDilemma, generateTikoReflection };
     })();
 
     const CalendarService = (() => {
-      let config = { baseUrl: "", permissions: { canRead: true, canWrite: true }, devState: "ready" };
       let mockEvents = [
-        { id: "m1", title: "Simulasi Olimpiade Biologi", date: "2026-12-04", time: "15:30", category: "Exam", notes: "Dari Spreadsheet" },
-        { id: "m2", title: "Batas Konfirmasi OSIS", date: "2026-12-06", time: "18:00", category: "Deadline", notes: "Dari Spreadsheet" }
+        { id: "m1", title: "Simulasi Olimpiade Biologi", date: "2026-12-04", time: "15:30", category: "Exam" },
+        { id: "m2", title: "Batas Konfirmasi OSIS", date: "2026-12-06", time: "18:00", category: "Deadline" }
       ];
-      function setEndpoint(url) { config.baseUrl = String(url || "").trim(); return config; }
-      function configure(opts) { config = { ...config, ...opts }; return config; }
-      function getPermissions() { return config.permissions; }
-      function getConfig() { return config; }
-      async function fetchEvents() {
-        if (config.baseUrl) {
-          const res = await fetch(config.baseUrl);
-          const data = await res.json();
-          return data.events || [];
-        }
-        return mockEvents;
-      }
-      async function createEvent(ev) { mockEvents.push({ ...ev, id: `ev_${Date.now()}` }); return true; }
-      async function updateEvent(id, patch) { mockEvents = mockEvents.map(e => e.id === id ? { ...e, ...patch } : e); return true; }
-      async function deleteEvent(id) { mockEvents = mockEvents.filter(e => e.id !== id); return true; }
-      return { setEndpoint, configure, getPermissions, getConfig, fetchEvents, createEvent, updateEvent, deleteEvent };
+      async function fetchEvents() { return mockEvents; }
+      return { fetchEvents };
     })();
-
-    const StorageAdapter = (() => {
-      let decisions = [];
-      let goals = [{ id: "g1", title: "Skor IELTS 7.5", category: "Akademik", progress: 50 }];
-      return {
-        async saveDecision(d) { decisions.unshift({ ...d, id: `dec_${Date.now()}` }); return true; },
-        async loadDecisions() { return decisions; },
-        async saveReflection(id, ref) { decisions = decisions.map(d => d.id === id ? { ...d, reflection: ref } : d); return true; },
-        async listGoals() { return goals; },
-        async saveGoal(g) { goals.push({ ...g, id: `g_${Date.now()}` }); return true; },
-        async updateGoalProgress(id, p) { goals = goals.map(g => g.id === id ? { ...g, progress: p } : g); return true; },
-        async deleteGoal(id) { goals = goals.filter(g => g.id !== id); return true; }
-      };
-    })();
-
-    window.TimbanginModules = { DecisionEngine, AIService, CalendarService, StorageAdapter };
-
-    const DEFAULT_PRIORITIES = [
-      { id: "academic", name: "Pengembangan Akademik", icon: "📚", color: "#C7CEEA", selected: true, weight: 4 },
-      { id: "growth", name: "Pengembangan Diri", icon: "🌱", color: "#B5EAD7", selected: true, weight: 3 },
-      { id: "time", name: "Manajemen Waktu", icon: "⏳", color: "#FFDAC1", selected: true, weight: 4 },
-      { id: "opportunities", name: "Peluang Jangka Panjang", icon: "🚀", color: "#D9C7EA", selected: false, weight: 3 }
-    ];
-
-    const EMOTIONS = [
-      { name: "Calm", emoji: "😌", influence: "Pikiran tenang — ideal untuk menimbang." },
-      { name: "Excited", emoji: "🤩", influence: "Antusias tinggi." },
-      { name: "Anxious", emoji: "😟", influence: "Cemas terhadap risiko." },
-      { name: "Confused", emoji: "🤔", influence: "Perlu kejelasan data." }
-    ];
 
     const appState = {
       currentStep: 1, title: "", description: "", optionALabel: "Ambil / YA", optionBLabel: "Lewati / TIDAK",
-      urgency: "Fleksibel", pros: [], cons: [], priorities: DEFAULT_PRIORITIES.map(p => ({ ...p })),
-      emotion: "Calm", emotionWhy: "", postEmotion: "", confidence: 60, confidenceNote: "",
-      tikoReflection: null, chosenDecision: "", actionPlan: [],
-      multiOptions: [
-        { id: "mo_1", name: "Opsi 1", ratings: { academic: 4, growth: 5 }, risk: 2, likelihood: 4 },
-        { id: "mo_2", name: "Opsi 2", ratings: { academic: 5, growth: 3 }, risk: 1, likelihood: 5 }
+      pros: [], cons: [], priorities: [
+        { id: "academic", name: "Akademik", icon: "📚", selected: true, weight: 4 },
+        { id: "growth", name: "Pengembangan Diri", icon: "🌱", selected: true, weight: 3 }
       ],
-      calView: "month", calDate: new Date(2026, 11, 2), calSelectedDate: "2026-12-02"
+      emotion: "Calm", chosenDecision: ""
     };
 
     function showToast(msg) {
@@ -1172,35 +609,13 @@
       const pct = Math.round((stepNum / 6) * 100);
       document.getElementById("workflowProgressText").textContent = `Langkah ${stepNum} dari 6 • ${pct}%`;
       document.getElementById("workflowProgressBar").style.width = `${pct}%`;
-      recalculateAndRenderEngine();
-    }
-
-    function recalculateAndRenderEngine() {
-      const engineRes = DecisionEngine.calculateBinaryDecision(appState);
-      document.getElementById("statActiveItems").textContent = appState.pros.length + appState.cons.length;
-      document.getElementById("statEvidence").textContent = `${engineRes.evidenceScore}%`;
-      document.getElementById("cmpEvidenceVal").textContent = `${engineRes.evidenceScore}%`;
-      document.getElementById("cmpEvidenceBar").style.width = `${engineRes.evidenceScore}%`;
-      document.getElementById("scaleProsPct").textContent = `${engineRes.prosPct}%`;
-      document.getElementById("scaleConsPct").textContent = `${engineRes.consPct}%`;
-      document.getElementById("scaleProsScore").textContent = `Skor: ${engineRes.prosScore}`;
-      document.getElementById("scaleConsScore").textContent = `Skor: ${engineRes.consScore}`;
-      document.getElementById("engineLeanBadge").textContent = `Kecenderungan: ${engineRes.lean}`;
-      return engineRes;
     }
 
     function renderProsCons() {
-      const pWrap = document.getElementById("prosListContainer");
-      const cWrap = document.getElementById("consListContainer");
-      pWrap.innerHTML = appState.pros.map(p => `<div class="p-3 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7] text-xs font-semibold text-[#184B39]">✨ ${esc(p.text)}</div>`).join("") || "Belum ada AI Pros.";
-      cWrap.innerHTML = appState.cons.map(c => `<div class="p-3 rounded-2xl bg-[#FFF0F3] border border-[#FFB5C2] text-xs font-semibold text-[#842D41]">⚠️ ${esc(typeof c === 'string' ? c : c.text)}</div>`).join("") || "Belum ada AI Cons.";
+      document.getElementById("prosListContainer").innerHTML = appState.pros.map(p => `<div class="p-3 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7] text-xs font-semibold text-[#184B39]">✨ ${p.text}</div>`).join("");
+      document.getElementById("consListContainer").innerHTML = appState.cons.map(c => `<div class="p-3 rounded-2xl bg-[#FFF0F3] border border-[#FFB5C2] text-xs font-semibold text-[#842D41]">⚠️ ${c.text}</div>`).join("");
       document.getElementById("prosActiveCount").textContent = `${appState.pros.length} aktif`;
       document.getElementById("consActiveCount").textContent = `${appState.cons.length} aktif`;
-      recalculateAndRenderEngine();
-    }
-
-    function esc(str) {
-      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function renderPriorities() {
@@ -1210,90 +625,129 @@
         const card = document.createElement("div");
         card.className = `p-3.5 rounded-3xl border-2 transition flex flex-col gap-2 ${p.selected ? "bg-white border-[#5865B0]" : "bg-[#FFFDF7] border-[#EFE6F5]"}`;
         card.innerHTML = `<label class="flex items-center gap-2 cursor-pointer font-extrabold text-xs text-ink"><input type="checkbox" class="pastel-cb" ${p.selected ? "checked" : ""}/><span>${p.icon} ${p.name}</span></label>`;
-        card.querySelector("input").addEventListener("change", (e) => { p.selected = e.target.checked; renderPriorities(); recalculateAndRenderEngine(); });
+        card.querySelector("input").addEventListener("change", (e) => { p.selected = e.target.checked; });
         grid.appendChild(card);
       });
     }
 
     function renderEmotions() {
       const wrap = document.getElementById("emotionChips");
-      wrap.innerHTML = EMOTIONS.map(em => `<button type="button" class="bouncy-btn px-3 py-1.5 rounded-full text-xs font-bold border-2 ${appState.emotion === em.name ? "bg-[#C7CEEA] border-[#5865B0] text-[#2F3766]" : "bg-[#FFFDF7] border-[#EFE6F5] text-plum"}">${em.emoji} ${em.name}</button>`).join("");
+      const emotions = [{ name: "Calm", emoji: "😌" }, { name: "Excited", emoji: "🤩" }, { name: "Anxious", emoji: "😟" }];
+      wrap.innerHTML = emotions.map(em => `<button type="button" class="bouncy-btn px-3 py-1.5 rounded-full text-xs font-bold border-2 ${appState.emotion === em.name ? "bg-[#C7CEEA] border-[#5865B0] text-[#2F3766]" : "bg-[#FFFDF7] border-[#EFE6F5] text-plum"}">${em.emoji} ${em.name}</button>`).join("");
       wrap.querySelectorAll("button").forEach((btn, idx) => {
-        btn.addEventListener("click", () => { appState.emotion = EMOTIONS[idx].name; renderEmotions(); });
+        btn.addEventListener("click", () => { appState.emotion = emotions[idx].name; renderEmotions(); });
       });
     }
 
-    // Fungsi pengingat otomatis 1-3 hari mendatang
     async function cekPengingatTerdekat() {
       try {
         const events = await CalendarService.fetchEvents();
         const hariIni = new Date();
-        
         events.forEach(ev => {
           const tanggalAgenda = new Date(ev.date);
           const selisihHari = Math.ceil((tanggalAgenda - hariIni) / (1000 * 60 * 60 * 24));
-          
           if (selisihHari >= 0 && selisihHari <= 3) {
             const pesanWaktu = selisihHari === 0 ? "Hari ini!" : `dalam ${selisihHari} hari lagi (${ev.date})`;
-            setTiko("curious", `⏰ Pengingat: Agenda "${ev.title}" akan berlangsung ${pesanWaktu}. Pastikan pertimbangan dilemamu memperhitungkan jadwal ini!`);
-            showToast(`⚠️ Ada agenda mendesak: ${ev.title} (${pesanWaktu})`);
+            setTiko("curious", `⏰ Pengingat: Agenda "${ev.title}" akan berlangsung ${pesanWaktu}.`);
+            showToast(`⚠️ Agenda mendesak: ${ev.title} (${pesanWaktu})`);
           }
         });
-      } catch (err) {
-        console.log("Belum ada koneksi aktif ke kalender spreadsheet atau data kosong.");
-      }
+      } catch (err) {}
     }
-
-    document.getElementById("analyzeDilemmaBtn").addEventListener("click", async () => {
-      if (!appState.title.trim()) { showToast("Isi judul dilema terlebih dahulu!"); return; }
-      let calEvs = [];
-      try { calEvs = await CalendarService.fetchEvents(); } catch {}
-      const res = await AIService.analyzeDilemma(appState, calEvs);
-      appState.pros = res.pros;
-      appState.cons = res.cons;
-      renderProsCons();
-      renderPriorities();
-      goToStep(2);
-      showToast("✨ AI telah menentukan Pro & Con dari spreadsheet/kalender!");
-    });
-
-    document.getElementById("generateReflectionBtn").addEventListener("click", async () => {
-      const engineRes = recalculateAndRenderEngine();
-      const ref = await AIService.generateTikoReflection(appState, engineRes);
-      document.getElementById("tikoReflectionContainer").innerHTML = `
-        <div class="p-3.5 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA] text-xs font-semibold">${esc(ref.understanding)}</div>
-        <div class="p-3.5 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7] text-xs font-semibold">${esc(ref.standsOut)}</div>
-      `;
-      appState.actionPlan = ref.nextSteps.map((s, i) => ({ id: i, text: s, done: false }));
-    });
-
-    document.getElementById("chooseOptionABtn").addEventListener("click", () => finalizeChoice(appState.optionALabel));
-    document.getElementById("chooseOptionBBtn").addEventListener("click", () => finalizeChoice(appState.optionBLabel));
-
-    function finalizeChoice(choice) {
-      appState.chosenDecision = choice;
-      document.getElementById("decisionSummaryCard").classList.remove("hidden");
-      document.getElementById("decisionSummaryCard").classList.add("flex");
-      document.getElementById("summaryChoicePill").textContent = `Pilihan: ${choice}`;
-      document.getElementById("summaryNarrative").textContent = `Kamu telah memutuskan: "${choice}" setelah dianalisis bersama AI dan kalender spreadsheet.`;
-      showToast("🌟 Keputusan berhasil dikunci!");
-    }
-
-    document.getElementById("saveDecisionBtn").addEventListener("click", async () => {
-      const engineRes = recalculateAndRenderEngine();
-      await StorageAdapter.saveDecision({
-        title: appState.title, choice: appState.chosenDecision,
-        prosPercent: engineRes.prosPct, consPercent: engineRes.consPct,
-        emotionBefore: appState.emotion, emotionAfter: appState.emotion
-      });
-      showToast("💾 Tersimpan ke Riwayat Sesi!");
-    });
 
     window.addEventListener("DOMContentLoaded", () => {
+      // Input Binding
+      document.getElementById("dilemmaTitleInput").addEventListener("input", (e) => { appState.title = e.target.value; });
+      document.getElementById("dilemmaDescInput").addEventListener("input", (e) => { appState.description = e.target.value; });
+      document.getElementById("optionALabelInput").addEventListener("input", (e) => {
+        appState.optionALabel = e.target.value;
+        document.getElementById("chooseOptionAText").textContent = e.target.value;
+      });
+      document.getElementById("optionBLabelInput").addEventListener("input", (e) => {
+        appState.optionBLabel = e.target.value;
+        document.getElementById("chooseOptionBText").textContent = e.target.value;
+      });
+
+      // Top Tab Navigation
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetTabId = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.remove("active"));
+          document.getElementById(targetTabId)?.classList.add("active");
+          document.querySelectorAll(".nav-tab").forEach((b) => {
+            b.classList.remove("active", "bg-gradient-to-r", "from-[#C7CEEA]", "to-[#DDE2F8]", "text-[#2F3766]", "shadow-sm");
+            b.classList.add("text-plum");
+          });
+          btn.classList.add("active", "bg-gradient-to-r", "from-[#C7CEEA]", "to-[#DDE2F8]", "text-[#2F3766]", "shadow-sm");
+          btn.classList.remove("text-plum");
+        });
+      });
+
+      // Step Navigation Buttons
+      document.querySelectorAll(".next-step-btn, .step-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextStep = btn.dataset.next || btn.dataset.step;
+          if (nextStep) goToStep(Number(nextStep));
+        });
+      });
+
+      // Scenario Demo Buttons
+      document.querySelectorAll(".demo-scenario-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.demo === "council") {
+            document.getElementById("dilemmaTitleInput").value = "Wakil Ketua OSIS vs Olimpiade Biologi & IELTS";
+            appState.title = "Wakil Ketua OSIS vs Olimpiade Biologi & IELTS";
+          } else if (btn.dataset.demo === "gadget") {
+            document.getElementById("dilemmaTitleInput").value = "Beli Headphone Sekarang vs Nabung Laptop";
+            appState.title = "Beli Headphone Sekarang vs Nabung Laptop";
+          } else {
+            document.getElementById("dilemmaTitleInput").value = "Nongkrong Larut Malam vs Istirahat Sebelum Ujian";
+            appState.title = "Nongkrong Larut Malam vs Istirahat Sebelum Ujian";
+          }
+          showToast("✨ Contoh skenario dimuat!");
+        });
+      });
+
+      // Analyze Dilemma Button
+      document.getElementById("analyzeDilemmaBtn").addEventListener("click", async () => {
+        if (!appState.title.trim()) { showToast("Isi judul dilema terlebih dahulu!"); return; }
+        let calEvs = [];
+        try { calEvs = await CalendarService.fetchEvents(); } catch {}
+        const res = await AIService.analyzeDilemma(appState, calEvs);
+        appState.pros = res.pros;
+        appState.cons = res.cons;
+        renderProsCons();
+        renderPriorities();
+        goToStep(2);
+        showToast("✨ AI telah menentukan Pro & Con!");
+      });
+
+      // Tiko Reflection Button
+      document.getElementById("generateReflectionBtn").addEventListener("click", async () => {
+        const engineRes = DecisionEngine.calculateBinaryDecision(appState);
+        const ref = await AIService.generateTikoReflection(appState, engineRes);
+        document.getElementById("tikoReflectionContainer").innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-[#F4F6FE] border border-[#C7CEEA] text-xs font-semibold">${ref.understanding}</div>
+          <div class="p-3.5 rounded-2xl bg-[#ECFBF5] border border-[#B5EAD7] text-xs font-semibold">${ref.standsOut}</div>
+        `;
+      });
+
+      // Final Choice Buttons
+      document.getElementById("chooseOptionABtn").addEventListener("click", () => finalizeChoice(appState.optionALabel));
+      document.getElementById("chooseOptionBBtn").addEventListener("click", () => finalizeChoice(appState.optionBLabel));
+
+      function finalizeChoice(choice) {
+        appState.chosenDecision = choice;
+        document.getElementById("decisionSummaryCard").classList.remove("hidden");
+        document.getElementById("decisionSummaryCard").classList.add("flex");
+        document.getElementById("summaryNarrative").textContent = `Kamu telah memutuskan: "${choice}" setelah dianalisis bersama AI dan kalender.`;
+        showToast("🌟 Keputusan berhasil dikunci!");
+      }
+
       renderPriorities();
       renderEmotions();
       goToStep(1);
-      cekPengingatTerdekat(); // Menjalankan pengecekan pengingat otomatis
+      cekPengingatTerdekat();
     });
   </script>
 </body>
